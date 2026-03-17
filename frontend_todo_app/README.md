@@ -1,82 +1,94 @@
-# Lightweight React Template for KAVIA
+# Frontend Todo App (React)
 
-This project provides a minimal React template with a clean, modern UI and minimal dependencies.
+This container (`frontend_todo_app`) is a React application built with Create React App.
 
-## Features
+At the moment, the UI is a starter template that includes a light/dark theme toggle and basic responsive styling. The broader work item mentions a todo app with CRUD and local persistence, but that functionality is not implemented in the current source code yet.
 
-- **Lightweight**: No heavy UI frameworks - uses only vanilla CSS and React
-- **Modern UI**: Clean, responsive design with KAVIA brand styling
-- **Fast**: Minimal dependencies for quick loading times
-- **Simple**: Easy to understand and modify
+## Tech stack
 
-## Getting Started
+The container uses:
 
-In the project directory, you can run:
+- React (via `react-scripts`)
+- Vanilla CSS (`src/App.css`, `src/index.css`)
 
-### `npm start`
+## Getting started
 
-Runs the app in development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+### Prerequisites
 
-### `npm test`
+You need a recent Node.js + npm installed.
 
-Launches the test runner in interactive watch mode.
+### Install
 
-### `npm run build`
+From this folder:
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-## Customization
-
-### Colors
-
-The main brand colors are defined as CSS variables in `src/App.css`:
-
-```css
-:root {
-  --kavia-orange: #E87A41;
-  --kavia-dark: #1A1A1A;
-  --text-color: #ffffff;
-  --text-secondary: rgba(255, 255, 255, 0.7);
-  --border-color: rgba(255, 255, 255, 0.1);
-}
+```bash
+npm install
 ```
 
-### Components
+### Run (development)
 
-This template uses pure HTML/CSS components instead of a UI framework. You can find component styles in `src/App.css`. 
+```bash
+npm start
+```
 
-Common components include:
-- Buttons (`.btn`, `.btn-large`)
-- Container (`.container`)
-- Navigation (`.navbar`)
-- Typography (`.title`, `.subtitle`, `.description`)
+This starts the development server. By default, the app will be available at:
 
-## Learn More
+- http://localhost:3000
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+If you are running inside the Kavia workspace, the preview is served from the `frontend_todo_app` container on port `3000`.
 
-### Code Splitting
+### Test
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+```bash
+npm test
+```
 
-### Analyzing the Bundle Size
+Note: Create React App runs tests in watch mode by default.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+### Build
 
-### Making a Progressive Web App
+```bash
+npm run build
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+This builds the production bundle into `build/`.
 
-### Advanced Configuration
+## Environment variables
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+The following environment variables are defined for this container (from its `.env`). Create React App only exposes environment variables to the browser build when they start with `REACT_APP_`.
 
-### Deployment
+In the current code, these values are not actively consumed yet, but they are available for future integration.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+### URLs and API configuration
 
-### `npm run build` fails to minify
+- `REACT_APP_API_BASE`: Base URL for an API (if the frontend is later connected to one).
+- `REACT_APP_BACKEND_URL`: Backend service URL (not currently used; this app currently has no backend).
+- `REACT_APP_FRONTEND_URL`: Public frontend URL (useful for building absolute links).
+- `REACT_APP_WS_URL`: WebSocket URL (not currently used).
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+### Runtime and build behavior
+
+- `REACT_APP_NODE_ENV`: Environment indicator for the app build/runtime.
+- `REACT_APP_ENABLE_SOURCE_MAPS`: Controls source map behavior in builds.
+- `REACT_APP_PORT`: Port configuration (CRA typically uses `PORT`, but this variable is still documented because it exists in the container env list).
+- `REACT_APP_NEXT_TELEMETRY_DISABLED`: Present for completeness; not typically relevant to CRA.
+
+### Proxy, logging, and operational flags
+
+- `REACT_APP_TRUST_PROXY`
+- `REACT_APP_LOG_LEVEL`
+- `REACT_APP_HEALTHCHECK_PATH`
+- `REACT_APP_FEATURE_FLAGS`
+- `REACT_APP_EXPERIMENTS_ENABLED`
+
+## Where to change the UI
+
+The main entry points are:
+
+- `src/App.js`: Current UI template (theme toggle and starter content)
+- `src/App.css`: Theme variables and component styling
+- `src/index.js`: React root
+
+## Notes on the todo requirements
+
+If you are implementing the todo requirements, a typical approach for “local persistence in browser (no backend)” is to store the todo list in `localStorage` and load it with `useEffect` on startup. When that is implemented, update this README to describe the supported actions (add/list/complete/delete) and persistence behavior.
